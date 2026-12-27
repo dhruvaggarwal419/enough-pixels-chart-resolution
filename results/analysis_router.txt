@@ -1,0 +1,39 @@
+==========================================================================
+ROUTER: stop when the model's stated range is tight enough
+==========================================================================
+
+[fixed-resolution baselines]
+     res     acc  tok/item
+     112   0.030      76.0
+     168   0.130      88.0
+     224   0.230     112.0
+     336   0.328     160.0
+     448   0.443     240.0
+     672   0.530     472.0
+     896   0.542     768.0
+    1120   0.540    1184.0
+    1344   0.540    1648.0
+
+[router over ladder [224, 448, 672, 1344]]
+   thresh     acc  tok/item  vs 1344px  stops
+     0.02   0.540    2450.8       0.7x  224:2 448:1 672:1 1344:396
+     0.05   0.540    2305.9       0.7x  224:5 448:11 672:19 1344:365
+     0.08   0.525    2090.2       0.8x  224:26 448:26 672:22 1344:326
+     0.10   0.510    1997.0       0.8x  224:35 448:32 672:24 1344:309
+     0.15   0.465    1675.6       1.0x  224:81 448:43 672:22 1344:254
+     0.20   0.425    1434.9       1.1x  224:114 448:47 672:28 1344:211
+     0.30   0.365    1163.6       1.4x  224:157 448:48 672:31 1344:164
+     0.50   0.330     947.8       1.7x  224:176 448:73 672:24 1344:127
+
+[oracle and floors, for reference]
+  always 1344px   acc 0.540    1648.0 tok/item
+  always  672px   acc 0.530     472.0 tok/item
+  oracle per-item acc 0.625     193.8 tok/item  (8.5x)
+
+[best router points: at least as accurate as a baseline, cheaper]
+  matches always-672px (acc 0.530) at threshold 0.05: acc 0.540, 2305.9 tok/item (0.2x cheaper)
+  matches always-1344px (acc 0.540) at threshold 0.05: acc 0.540, 2305.9 tok/item (0.7x cheaper)
+
+[router by scale, threshold 0.10]
+  linear  router acc 0.832 @ 1607.3 tok   vs  always-1344 acc 0.893 @ 1648.0 tok
+  log     router acc 0.201 @ 2371.5 tok   vs  always-1344 acc 0.201 @ 1648.0 tok

@@ -1,0 +1,82 @@
+============================================================================
+PAPER 3   400 items x 9 resolutions   tolerance 5%
+============================================================================
+
+[ALL]  n=400
+    res     acc            95% CI   tokens  acc/1k tok
+    112   0.030 [0.015,0.048]     76.0        0.39
+    168   0.130 [0.098,0.163]     88.0        1.48
+    224   0.230 [0.190,0.273]    112.0        2.05
+    336   0.328 [0.282,0.375]    160.0        2.05
+    448   0.443 [0.395,0.490]    240.0        1.84
+    672   0.530 [0.482,0.580]    472.0        1.12
+    896   0.542 [0.495,0.593]    768.0        0.71
+   1120   0.540 [0.492,0.590]   1184.0        0.46
+   1344   0.540 [0.492,0.590]   1648.0        0.33
+  knee: 672px is the smallest resolution not significantly worse than 896px
+        gap +0.0125 [-0.0100,+0.0375] p=0.354; tokens 472 vs 768 (1.6x saved)
+
+[linear]  n=196
+    res     acc            95% CI   tokens  acc/1k tok
+    112   0.041 [0.015,0.071]     76.0        0.54
+    168   0.255 [0.194,0.316]     88.0        2.90
+    224   0.444 [0.378,0.515]    112.0        3.96
+    336   0.597 [0.526,0.668]    160.0        3.73
+    448   0.750 [0.689,0.811]    240.0        3.12
+    672   0.857 [0.806,0.903]    472.0        1.82
+    896   0.878 [0.832,0.923]    768.0        1.14
+   1120   0.888 [0.842,0.929]   1184.0        0.75
+   1344   0.893 [0.852,0.934]   1648.0        0.54
+  knee: 672px is the smallest resolution not significantly worse than 1344px
+        gap +0.0357 [-0.0051,+0.0816] p=0.108; tokens 472 vs 1648 (3.5x saved)
+
+[log]  n=204
+    res     acc            95% CI   tokens  acc/1k tok
+    112   0.020 [0.005,0.039]     76.0        0.26
+    168   0.010 [0.000,0.025]     88.0        0.11
+    224   0.025 [0.005,0.049]    112.0        0.22
+    336   0.069 [0.034,0.103]    160.0        0.43
+    448   0.147 [0.098,0.196]    240.0        0.61
+    672   0.216 [0.162,0.270]    472.0        0.46
+    896   0.221 [0.167,0.279]    768.0        0.29
+   1120   0.206 [0.152,0.265]   1184.0        0.17
+   1344   0.201 [0.147,0.260]   1648.0        0.12
+  knee: 672px is the smallest resolution not significantly worse than 896px
+        gap +0.0049 [-0.0245,+0.0343] p=0.891; tokens 472 vs 768 (1.6x saved)
+
+[knee vs required precision]  (all items)
+  tolerance   10%: knee   672px   best  1344px (acc 0.642)
+  tolerance    5%: knee   672px   best   896px (acc 0.542)
+  tolerance    2%: knee   672px   best  1120px (acc 0.367)
+  tolerance    1%: knee   896px   best  1120px (acc 0.228)
+
+[by family, linear only]
+  family       112    168    224    336    448    672    896   1120   1344    knee
+  area       0.045  0.250  0.409  0.568  0.705  0.795  0.841  0.909  0.864     896
+  bar        0.022  0.130  0.348  0.565  0.696  0.804  0.783  0.761  0.804     448
+  line       0.038  0.327  0.558  0.615  0.808  0.885  0.962  0.923  0.923     896
+  scatter    0.056  0.296  0.444  0.630  0.778  0.926  0.907  0.944  0.963     672
+
+[non-monotonicity]
+  items ever correct: 250/400
+  of those, correct-then-wrong at a HIGHER resolution: 89 (35.6%) [29.6%,41.6%]
+  by scale: linear 54, log 35
+
+[oracle per-item allocation]
+  always 1344px:              659200 tokens, acc 0.540
+  always 672px:               188800 tokens, acc 0.530
+  oracle per-item:             77520 tokens, acc 0.625   (8.5x cheaper than always-max)
+  NOTE: the oracle is an upper bound on what any router could save;
+        it is not achievable without knowing the answer.
+
+[does stated uncertainty track correctness?]
+    res  n w/ range  width|ok  width|wrong
+    112         275     0.220        0.160
+    168         231     0.152        0.204
+    224         207     0.137        0.236
+    336         299     0.138        0.500
+    448         324     0.133        0.475
+    672         346     0.133        0.504
+    896         351     0.119        0.556
+   1120         322     0.109        0.512
+   1344         341     0.107        0.565
