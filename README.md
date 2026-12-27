@@ -76,8 +76,19 @@ naturalness, and the paper says so in its limitations. This is not a
 replacement for ChartQA, PlotQA or DVQA and is not meant to be compared with
 them.
 
-## The chart generator
+## Where the figures come from
 
-The figures were rendered on the compute cluster used for the sweep. The
-generator and the rendered images are not in this snapshot; the readings carry
-every field the analyses use. We will add them here.
+The charts are not new to this paper. They are the benchmark introduced in a
+companion manuscript by the same authors, *Beyond Predicted Groups:
+Distribution-Free Measurement Guarantees for Chart Understanding*, whose code
+and data are at
+<https://github.com/dhruvaggarwal419/sscm-chart-intervals>. That paper uses the
+figures at a single resolution to study intervals around a reading; this one
+reuses the generator and its ground truth unchanged and adds the dimension it
+holds fixed, resolution. The 400 items swept here are a subset of that
+benchmark's 1280. Nothing in this repository claims the benchmark as a
+contribution.
+
+The generator and the rendered images live in that repository and on the
+cluster used for the sweep; the readings here carry every field the analyses
+use. We will add them here.
