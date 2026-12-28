@@ -77,4 +77,7 @@ def main(path, tag):
         for r in R: fh.write(json.dumps(r) + "\n")
 
 if __name__ == "__main__":
-    main("sweep_hi_res_sweep.jsonl", "sweep_hi (Qwen2.5-VL)")
+    import sys
+    p = sys.argv[1] if len(sys.argv)>1 else "sweep_hi_res_sweep.jsonl"
+    t = sys.argv[2] if len(sys.argv)>2 else p
+    main(p, t)

@@ -92,3 +92,41 @@ contribution.
 The generator and the rendered images live in that repository and on the
 cluster used for the sweep; the readings here carry every field the analyses
 use. We will add them here.
+
+## Update: five readers and the full benchmark
+
+**The full 1,280-item sweep.** `readings/qwen7b_all.jsonl` is Qwen2.5-VL-7B over
+every item at all nine resolutions (11,520 scored passes, 640 items per arm).
+It was run to see whether 3.2x the evidence would let the knee be certified by
+equivalence testing. It did not. Every interval narrowed — the 98% upper bound
+on the deficit from stopping at 672 px went from +0.0867 to +0.0797, at 896 px
+from +0.0663 to +0.0547, at 1120 px from +0.0408 to +0.0328 — and none crossed
+a 0.02 margin. Full output in `results/tost_1280.txt`. The shape replicated:
+non-monotonicity 36.1% on 1,280 items against 35.6% on the 400-item subset.
+
+**Three more architectures.** `readings/qwen2vl7b.jsonl`,
+`readings/llavaov7b.jsonl` and `readings/smolvlm2_res_sweep.jsonl` sweep
+Qwen2-VL-7B, LLaVA-OneVision-7B and SmolVLM2-2.2B over the same 400 items.
+`code/crossarch.py` produces the comparison. The visual tokens actually spent
+do not respond to resolution the same way across stacks:
+
+| reader | tokens at 112 px | at 1344 px | range |
+|---|---|---|---|
+| Qwen2-VL-7B | 14 | 1586 | 113x |
+| LLaVA-OneVision-7B | 1262 | 7296 | 5.8x |
+| SmolVLM2-2.2B | 1083 | 1083 | 1.0x |
+
+SmolVLM2 normalises every input to a fixed token budget, so on that
+architecture resolution is not a cost knob at all. LLaVA-OneVision has a floor:
+below 448 px it pays 1262 tokens regardless, so downscaling past that point
+buys nothing.
+
+Two of the four stacks have an interior maximum — Qwen2-VL peaks at 896 px
+(0.770) and falls to 0.730 at 1344 px; LLaVA-OneVision peaks at 672 px (0.265)
+and at 1344 px spends 5.8x its 224 px token cost to score below what it scored
+there (0.219 vs 0.245).
+
+Caveat, recorded here as in the paper: LLaVA-OneVision and SmolVLM2 are weak at
+this task overall (0.265 and 0.071 against Qwen2.5-VL-7B's 0.893). A flat curve
+near a floor is not evidence about saturation. What those two readers establish
+is about the token axis, not the accuracy axis.
